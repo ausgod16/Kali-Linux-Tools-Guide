@@ -1,0 +1,38 @@
+The purpose of this is to show how to use the Nmap tool
+Nmap is a tool used by hackers to scan networks so we can find live hosts, target to hack, or more detailed information on a target.
+How to access the nmap manual page: type the command 'man nmap' to see detailed information. 
+
+First command, nmap -sT <ip address you are scanning for> , this should give you results of how many hosts are connected to the network. You've sucessfully scanned the hosts on a network. 
+- '-sT' is a type of port scan, a TCP connect (full open scan). This utilzes a 3 way handshake.
+- -sT is the full connection scan
+
+What is TCP? Transport control protocol
+- Think of it like this, let's say my computer wants to talk to a server or another computer, it's the TCP protocol a networking protocol that tells us how we communicate, how do we start the conversation, how do we keep it going, the rules for starting and establishing this conversation are referred to as the "three-way handshake"
+
+Three-way Handshake explained:
+- SYN - Client -> Server (client wants to open a connection, by sending a TCP packet with the SYN flag set and an initial sequence number (ISN)). The purpose of this, request to start a session and choose the client's sequence space
+- SYN-ACK - Server -> Client ( Server recieves the SYN and replies with SYN + ACK, the packet contains the server's own ISN and acknoledges the client's SYN). The purpose of this, agree to open the connection and acknowledge the client's sequence 
+- ACK - Client -> Server ( Client receives the SYN-ACK and sends a final ACK back to the server, After this packet, the connection is established and both sides can send data). The purpose of this, confirm server’s sequence and finish handshake.
+- RST is another flag that is just a reset or ending the conversation on a TCP conversation. 
+
+This is what Nmap uses to see if the ports are open.
+-------------------------------------------------------
+How to run a stealth scan
+
+Use the command: ' sudo nmap -sS -p <which port>,<ip-address/24>' , the  -sS runs a "stealth scan"
+-------------------------------------------------------
+How to run an aggressive scan
+Use the command: 'sudo nmap -A <targetted-host-IP-address>'
+-------------------------------------------------------
+How to detect which OS your target is using:
+- The -O command allows this
+- The full command 'sudo nmap -O <target-ip-addreess>
+- This shows a pinged host, checked which ports are open using TCP three-way handshakes, what OS the target is using, 
+-------------------------------------------------------
+Using a decoy
+- While scanning a network, you wan't to avoid being detected. This is called obfuscation. Basically covering your tracks to make sure people can't find you easily due to sending all that network traffic. 
+Use the command: 'sudo nmap -sS -D <input-decoy-IP-address> <target-ip-address>'
+-------------------------------------------------------
+Using Nmap scripts
+Website: https://nmap.org/nsedoc/categories/vuln.html
+Use the command: 'sudo nmap --script vuln <ip-address>'
